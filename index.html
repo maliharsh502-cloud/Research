@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Novel Pyrimidine CDK2 Inhibitors | In Silico Research in Biomedicine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --ink: #0d1117;
+      --ink-2: #161c26;
+      --slate: #1e2d3d;
+      --teal: #0e9f8e;
+      --teal-light: #14c4b0;
+      --indigo: #4f6fff;
+      --indigo-light: #7b94ff;
+      --gold: #e2a94e;
+      --muted: #8899aa;
+      --surface: #141d28;
+      --surface-2: #1a2536;
+      --border: rgba(78,120,160,0.18);
+      --glow-teal: 0 0 40px rgba(14,159,142,0.18);
+      --glow-indigo: 0 0 40px rgba(79,111,255,0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--ink);
+      color: #d4e0ec;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 3px; }
+
+    /* Background grid */
+    .bg-grid {
+      background-image:
+        linear-gradient(rgba(78,120,160,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(78,120,160,0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Hero mesh gradient */
+    .hero-mesh {
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 40%, rgba(14,159,142,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 80% 60%, rgba(79,111,255,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 50% 80%, rgba(226,169,78,0.06) 0%, transparent 70%),
+        var(--ink);
+    }
+
+    /* Glassy card */
+    .card-glass {
+      background: linear-gradient(135deg, rgba(26,37,54,0.9) 0%, rgba(20,29,40,0.95) 100%);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .card-glass:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(14,159,142,0.12), 0 4px 16px rgba(0,0,0,0.4);
+      border-color: rgba(14,159,142,0.35);
+    }
+
+    /* Accent line */
+    .accent-line {
+      width: 48px; height: 3px;
+      background: linear-gradient(90deg, var(--teal), var(--indigo));
+      border-radius: 2px;
+    }
+
+    /* Section heading style */
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    /* Display heading */
+    .display-heading {
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    /* Teal gradient text */
+    .text-teal-grad {
+      background: linear-gradient(120deg, var(--teal-light), var(--indigo-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-family: 'DM Mono', monospace;
+    }
+    .badge-teal {
+      background: rgba(14,159,142,0.12);
+      border: 1px solid rgba(14,159,142,0.35);
+      color: var(--teal-light);
+    }
+    .badge-indigo {
+      background: rgba(79,111,255,0.12);
+      border: 1px solid rgba(79,111,255,0.35);
+      color: var(--indigo-light);
+    }
+    .badge-gold {
+      background: rgba(226,169,78,0.10);
+      border: 1px solid rgba(226,169,78,0.30);
+      color: #e2a94e;
+    }
+
+    /* DOI Button */
+    .doi-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, var(--teal) 0%, #0b8a7b 100%);
+      color: #fff;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 24px rgba(14,159,142,0.25);
+    }
+    .doi-btn:hover {
+      background: linear-gradient(135deg, var(--teal-light) 0%, var(--teal) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(14,159,142,0.4);
+      color: #fff;
+    }
+
+    /* Nav */
+    .nav-link {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--teal-light); }
+
+    /* Molecule animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      33% { transform: translateY(-12px) rotate(1deg); }
+      66% { transform: translateY(-6px) rotate(-1deg); }
+    }
+    .float-anim { animation: float 8s ease-in-out infinite; }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.96); opacity: 0.6; }
+      50% { transform: scale(1.04); opacity: 0.2; }
+      100% { transform: scale(0.96); opacity: 0.6; }
+    }
+    .pulse-ring { animation: pulse-ring 3s ease-in-out infinite; }
+
+    /* Stat card */
+    .stat-card {
+      position: relative; overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--teal), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .stat-card:hover::before { opacity: 1; }
+    .stat-card:hover {
+      border-color: rgba(14,159,142,0.3);
+      box-shadow: var(--glow-teal);
+      transform: translateY(-3px);
+    }
+    .stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .stat-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* Method card */
+    .method-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* MD Parameters table */
+    .param-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+    }
+    .param-cell {
+      padding: 16px 20px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .param-cell:last-child { border-right: none; }
+    .param-name {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--teal-light);
+      letter-spacing: 0.08em;
+    }
+    .param-range {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: #e8f0f8;
+      margin-top: 2px;
+    }
+    .param-unit {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.65rem;
+      color: var(--muted);
+    }
+
+    /* Author card */
+    .author-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .author-card:hover {
+      border-color: rgba(79,111,255,0.4);
+      box-shadow: 0 8px 32px rgba(79,111,255,0.12);
+      transform: translateY(-4px);
+    }
+    .author-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .author-lead-card {
+      background: linear-gradient(135deg, rgba(14,159,142,0.08) 0%, rgba(79,111,255,0.08) 100%);
+      border: 1px solid rgba(14,159,142,0.3);
+      border-radius: 18px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
+    }
+    .author-lead-card:hover {
+      border-color: rgba(14,159,142,0.5);
+      box-shadow: 0 12px 48px rgba(14,159,142,0.15);
+      transform: translateY(-4px);
+    }
+
+    /* Compound comparison */
+    .compound-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, var(--teal), var(--indigo));
+      transition: width 1s ease;
+    }
+
+    /* Timeline / Step connector */
+    .step-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* Glow circle decoration */
+    .glow-circle {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+
+    /* Fade in on load */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.8s ease forwards; }
+    .fade-up-2 { animation: fadeUp 0.8s ease 0.15s forwards; opacity: 0; }
+    .fade-up-3 { animation: fadeUp 0.8s ease 0.3s forwards; opacity: 0; }
+    .fade-up-4 { animation: fadeUp 0.8s ease 0.45s forwards; opacity: 0; }
+
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), var(--border), transparent);
+    }
+
+    /* Scrolling molecule SVG */
+    .helix-svg { opacity: 0.06; }
+
+    /* Footer */
+    footer {
+      background: var(--ink-2);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive nav toggle */
+    #nav-menu { display: flex; }
+    @media (max-width: 768px) {
+      #nav-menu { display: none; }
+      #nav-menu.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--ink-2); padding: 16px 24px; gap: 16px; z-index: 99; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body class="bg-grid">
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(13,17,23,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--indigo));display:flex;align-items:center;justify-content:center;">
+          <i class="fa-solid fa-dna" style="font-size:0.8rem;color:#fff;"></i>
+        </div>
+        <span style="font-family:'DM Mono',monospace;font-size:0.72rem;letter-spacing:0.08em;color:var(--muted);">CDK2 RESEARCH</span>
+      </div>
+      <div id="nav-menu" class="flex items-center gap-8">
+        <a href="#abstract" class="nav-link">Abstract</a>
+        <a href="#methods" class="nav-link">Methods</a>
+        <a href="#results" class="nav-link">Results</a>
+        <a href="#md-params" class="nav-link">MD Params</a>
+        <a href="#team" class="nav-link">Team</a>
+        <a href="https://doi.org/10.1016/j.insi.2026.100348" target="_blank" class="badge badge-teal" style="text-decoration:none;">
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:0.65rem;"></i> Full Paper
+        </a>
+      </div>
+      <button id="nav-toggle" class="md:hidden" style="color:var(--muted);background:none;border:none;cursor:pointer;font-size:1.2rem;display:none;" onclick="document.getElementById('nav-menu').classList.toggle('open')">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero-mesh relative min-h-screen flex items-center pt-24 pb-20 overflow-hidden">
+    <!-- Glow decorations -->
+    <div class="glow-circle" style="width:500px;height:500px;background:var(--teal);opacity:0.05;top:-100px;left:-150px;"></div>
+    <div class="glow-circle" style="width:400px;height:400px;background:var(--indigo);opacity:0.06;bottom:-50px;right:-100px;"></div>
+
+    <!-- Decorative helix SVG -->
+    <svg class="helix-svg absolute right-0 top-0 h-full" style="width:480px;" viewBox="0 0 480 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M400 0 Q100 150 400 300 Q700 450 400 600 Q100 750 400 900" stroke="url(#helix-grad)" stroke-width="2" fill="none"/>
+      <path d="M300 0 Q600 150 300 300 Q0 450 300 600 Q600 750 300 900" stroke="url(#helix-grad2)" stroke-width="1.5" fill="none" stroke-dasharray="8 6"/>
+      <defs>
+        <linearGradient id="helix-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#0e9f8e"/>
+          <stop offset="100%" stop-color="#4f6fff"/>
+        </linearGradient>
+        <linearGradient id="helix-grad2" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#4f6fff"/>
+          <stop offset="100%" stop-color="#0e9f8e"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <div class="max-w-4xl">
+        <!-- Journal badge -->
+        <div class="fade-up flex flex-wrap items-center gap-3 mb-8">
+          <div class="badge badge-gold">
+            <i class="fa-solid fa-award" style="font-size:0.65rem;"></i>
+            Open Access · Elsevier
+          </div>
+          <div class="badge badge-indigo">
+            <i class="fa-solid fa-database" style="font-size:0.65rem;"></i>
+            Scopus Indexed
+          </div>
+          <div class="badge badge-teal">
+            <i class="fa-solid fa-calendar-check" style="font-size:0.65rem;"></i>
+            Published April 27, 2026
+          </div>
+        </div>
+
+        <!-- Journal name -->
+        <p class="fade-up-2 section-label mb-4">
+          <i class="fa-solid fa-flask-vial mr-2"></i>
+          In Silico Research in Biomedicine — INSILI 2 (2026) 100348
+        </p>
+
+        <!-- Title -->
+        <h1 class="fade-up-2 display-heading text-white mb-6" style="font-size:clamp(2rem,4.5vw,3.6rem); max-width: 900px;">
+          Design and Evaluation of Novel
+          <span class="text-teal-grad">Pyrimidine CDK2 Inhibitors</span>
+          Using Integrated Computational Approaches
+        </h1>
+
+        <!-- Subtitle line -->
+        <p class="fade-up-3 mb-8" style="font-size:1.05rem;color:var(--muted);line-height:1.7;max-width:660px;">
+          A multi-layered <em style="color:#c8d8e8;">in silico</em> investigation leveraging DFT quantum chemistry, AutoDock Vina molecular docking, and 100 ns GROMACS molecular dynamics to identify <strong style="color:var(--teal-light);">IPA6</strong> as a potent candidate CDK2 inhibitor with binding affinity of −11.6 kcal/mol.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="fade-up-4 flex flex-wrap gap-4 mb-12">
+          <a href="https://doi.org/10.1016/j.insi.2026.100348" target="_blank" class="doi-btn">
+            <i class="fa-solid fa-link"></i>
+            DOI: 10.1016/j.insi.2026.100348
+          </a>
+          <a href="#abstract" style="display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:8px;font-family:'DM Mono',monospace;font-size:0.82rem;background:transparent;border:1px solid var(--border);color:var(--muted);text-decoration:none;transition:all 0.25s ease;" onmouseover="this.style.borderColor='rgba(14,159,142,0.4)';this.style.color='var(--teal-light)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
+            <i class="fa-solid fa-arrow-down"></i>
+            Explore Research
+          </a>
+        </div>
+
+        <!-- Quick stat strip -->
+        <div class="fade-up-4 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div style="padding:16px;border-radius:10px;border:1px solid var(--border);background:rgba(14,29,40,0.6);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--teal-light);">−11.6</div>
+            <div class="stat-label">kcal/mol binding affinity</div>
+          </div>
+          <div style="padding:16px;border-radius:10px;border:1px solid var(--border);background:rgba(14,29,40,0.6);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--indigo-light);">100 ns</div>
+            <div class="stat-label">MD simulation duration</div>
+          </div>
+          <div style="padding:16px;border-radius:10px;border:1px solid var(--border);background:rgba(14,29,40,0.6);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#e2a94e;">10</div>
+            <div class="stat-label">novel compounds designed</div>
+          </div>
+          <div style="padding:16px;border-radius:10px;border:1px solid var(--border);background:rgba(14,29,40,0.6);">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--teal-light);">0.003</div>
+            <div class="stat-label">µMol inhibition constant</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ABSTRACT & IMPACT ═══════════ -->
+  <section id="abstract" class="py-24 relative">
+    <div class="glow-circle" style="width:350px;height:350px;background:var(--indigo);opacity:0.04;top:50%;left:60%;transform:translate(-50%,-50%);"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-14">
+        <p class="section-label mb-3"><i class="fa-solid fa-file-lines mr-2"></i>01 — Scientific Abstract</p>
+        <div class="accent-line mb-5"></div>
+        <h2 class="display-heading text-white" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Research Overview & <span class="text-teal-grad">Core Impact</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mb-12">
+        <!-- Abstract text card -->
+        <div class="card-glass rounded-2xl p-8" style="grid-column: span 2 / span 2;">
+          <div class="flex items-start gap-4 mb-6">
+            <div style="width:4px;height:100px;border-radius:2px;background:linear-gradient(180deg,var(--teal),var(--indigo));flex-shrink:0;"></div>
+            <div>
+              <p class="section-label mb-2">Abstract</p>
+              <p style="font-size:1rem;line-height:1.85;color:#b8ccd8;">
+                Cancer is a leading cause of global mortality, with significant prevalence among the Indian population. <strong style="color:#d4e8f5;">CDK2</strong>, a serine/threonine kinase, regulates G1/S and S-phase progression by phosphorylating substrates like Rb upon cyclin (E/A) binding and Thr160 phosphorylation. Its deregulation drives tumorigenesis, positioning it as a key anticancer target. The study focuses on exploring designed <strong style="color:var(--teal-light);">pyrimidine derivatives as CDK2 inhibitors</strong> in cancer treatment. Designed pyrimidine derivatives were analyzed for drug-likeness based on Lipinski's rule of five. Density Functional Theory (DFT) calculations were employed to evaluate frontier molecular orbital (FMO) energies and chemical reactivity profiles. Molecular docking studies were conducted to predict binding affinities, focusing on CDK2 inhibition. Molecular dynamics simulations were performed on the most promising compound, <strong style="color:var(--gold);">IPA6</strong>, to assess stability and binding conformation over a 100 ns trajectory.
+              </p>
+            </div>
+          </div>
+          <div style="background:rgba(14,159,142,0.07);border:1px solid rgba(14,159,142,0.2);border-radius:10px;padding:16px 20px;">
+            <p style="font-family:'DM Mono',monospace;font-size:0.8rem;color:var(--teal-light);letter-spacing:0.06em;margin-bottom:6px;">KEY FINDING</p>
+            <p style="font-size:0.95rem;color:#c8dce8;line-height:1.7;">
+              <strong style="color:#e2f0fa;">IPA6</strong> exhibited the highest negative binding affinity (<strong style="color:var(--teal-light);">−11.6 kcal/mol</strong>) and a low inhibition constant (<strong style="color:var(--teal-light);">0.003 µMol</strong>). MD simulations showed stable binding conformation for the IPA6–CDK2 complex throughout the simulation period. Quantitative MD parameters (RMSD: 0.16–0.46 nm, RMSF: 0.05–0.55 nm, RoG: 2.45–2.59 nm) support this stability.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Research context cards -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card-glass rounded-2xl p-7">
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(14,159,142,0.12);border:1px solid rgba(14,159,142,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+            <i class="fa-solid fa-bullseye" style="color:var(--teal-light);font-size:1.1rem;"></i>
+          </div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#e8f0f8;margin-bottom:10px;">Research Objective</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Explore newly designed pyrimidine derivatives as CDK2 inhibitors for therapeutic potential against cancer, using multiple advanced computational techniques including DFT, molecular docking, and molecular dynamics simulation.</p>
+        </div>
+        <div class="card-glass rounded-2xl p-7">
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(79,111,255,0.12);border:1px solid rgba(79,111,255,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+            <i class="fa-solid fa-virus" style="color:var(--indigo-light);font-size:1.1rem;"></i>
+          </div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#e8f0f8;margin-bottom:10px;">Why CDK2?</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">CDK2 catalyzes phosphorylation of Rb protein, releases E2F transcription factors, and initiates DNA synthesis. Its persistent deregulation contributes to uncontrolled cell proliferation and tumorigenesis, making it an attractive therapeutic target.</p>
+        </div>
+        <div class="card-glass rounded-2xl p-7">
+          <div style="width:44px;height:44px;border-radius:12px;background:rgba(226,169,78,0.10);border:1px solid rgba(226,169,78,0.25);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+            <i class="fa-solid fa-flask" style="color:#e2a94e;font-size:1.1rem;"></i>
+          </div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#e8f0f8;margin-bottom:10px;">Pyrimidine Rationale</h3>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">Pyrimidine-based CDK2 inhibitors act through an ATP-competitive mechanism, mimicking the adenine moiety of ATP within the CDK2 ATP-binding pocket, interacting with hinge region residues such as Leu83 via hydrogen bonding.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-6 md:mx-24"></div>
+
+  <!-- ═══════════ METHODOLOGY ═══════════ -->
+  <section id="methods" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-14">
+        <p class="section-label mb-3"><i class="fa-solid fa-microscope mr-2"></i>02 — Integrated Methodology</p>
+        <div class="accent-line mb-5"></div>
+        <h2 class="display-heading text-white" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Multi-Layered <span class="text-teal-grad">Computational Pipeline</span></h2>
+      </div>
+
+      <!-- Pipeline steps -->
+      <div class="grid md:grid-cols-2 gap-8 mb-12">
+        <!-- Step 1 -->
+        <div class="card-glass rounded-2xl p-7">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="step-num" style="background:rgba(14,159,142,0.15);border:1px solid rgba(14,159,142,0.3);color:var(--teal-light);">01</div>
+            <div>
+              <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:var(--teal-light);margin-bottom:4px;">LIGAND DESIGN & ADMET</p>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#e8f0f8;">Drug-Likeness Assessment</h3>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:16px;">10 pyrimidine derivatives designed using ACD/ChemSketch, optimized via MMFF force field with steepest descent algorithm on ORCA-enhanced Avogadro. Drug-likeness assessed via <strong style="color:#b8d0e4;">SwissADME</strong> and <strong style="color:#b8d0e4;">pkCSM</strong> for pharmacokinetic profiling (ADMET).</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge badge-teal">Lipinski Rule of 5</span>
+            <span class="badge badge-teal">SwissADME</span>
+            <span class="badge badge-teal">pkCSM</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="card-glass rounded-2xl p-7">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="step-num" style="background:rgba(79,111,255,0.15);border:1px solid rgba(79,111,255,0.3);color:var(--indigo-light);">02</div>
+            <div>
+              <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:var(--indigo-light);margin-bottom:4px;">QUANTUM CHEMISTRY</p>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#e8f0f8;">DFT Electronic Profiling</h3>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:16px;">Density Functional Theory calculations using <strong style="color:#b8d0e4;">ORCA 4.2.1</strong> with BP3LY functional and def2-SVP basis set. Computed HOMO/LUMO frontier molecular orbital energies, HOMO-LUMO gaps, dipole moments, ionization potentials, electron affinity, electronegativity, chemical hardness, and electrophilicity.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge badge-indigo">ORCA 4.2.1</span>
+            <span class="badge badge-indigo">BP3LY/def2-SVP</span>
+            <span class="badge badge-indigo">FMO Analysis</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="card-glass rounded-2xl p-7">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="step-num" style="background:rgba(226,169,78,0.12);border:1px solid rgba(226,169,78,0.3);color:#e2a94e;">03</div>
+            <div>
+              <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:#e2a94e;margin-bottom:4px;">VIRTUAL SCREENING</p>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#e8f0f8;">Molecular Docking Study</h3>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:16px;">Docking against CDK2 crystal structure (PDB: <strong style="color:#b8d0e4;">6GUE</strong>) using <strong style="color:#b8d0e4;">AutoDock Vina</strong> within PyRx 0.8. Blind docking approach with maximized grid box. Exhaustiveness set to default 8. Binding interactions visualized via BIOVIA Discovery Studio. Ki calculated using ΔGBind/RT formula at 298.15 K.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge badge-gold">AutoDock Vina</span>
+            <span class="badge badge-gold">PDB: 6GUE</span>
+            <span class="badge badge-gold">BIOVIA DS</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="card-glass rounded-2xl p-7" style="border-color:rgba(14,159,142,0.25);">
+          <div class="flex items-start gap-4 mb-5">
+            <div class="step-num" style="background:rgba(14,159,142,0.15);border:1px solid rgba(14,159,142,0.35);color:var(--teal-light);">04</div>
+            <div>
+              <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:var(--teal-light);margin-bottom:4px;">DYNAMICS SIMULATION</p>
+              <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#e8f0f8;">100 ns MD Simulation</h3>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;color:var(--muted);line-height:1.75;margin-bottom:16px;"><strong style="color:#b8d0e4;">GROMACS</strong> with GROMOS96 43a1 force field. Physiological conditions: 300 K (Berendsen thermostat), 1.0 bar (Parrinello-Rahman barostat), 0.15 M NaCl solution. NPT/NVT ensemble equilibration. Statistical analysis via RMSD, RMSF, RoG, and hydrogen bond profiles. Snapshots at 0, 25, 50, 75, and 100 ns.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge badge-teal">GROMACS</span>
+            <span class="badge badge-teal">GROMOS96 43a1</span>
+            <span class="badge badge-teal">NPT/NVT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PASS method card -->
+      <div class="card-glass rounded-2xl p-7" style="border-color:rgba(79,111,255,0.2);">
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-6">
+          <div style="width:52px;height:52px;border-radius:14px;background:rgba(79,111,255,0.12);border:1px solid rgba(79,111,255,0.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i class="fa-solid fa-chart-line" style="color:var(--indigo-light);font-size:1.3rem;"></i>
+          </div>
+          <div>
+            <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;color:var(--indigo-light);margin-bottom:4px;">BIOACTIVITY PREDICTION</p>
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:#e8f0f8;margin-bottom:8px;">PASS Analysis — Prediction of Activity Spectra for Substances</h3>
+            <p style="font-size:0.88rem;color:var(--muted);line-height:1.7;">In silico biological activity prediction using the PASS method to identify potential cancer-related activities. Two key probabilities assessed: Pa (to be active) and Pi (to be inactive). All designed compounds were predicted to be antineoplastic, acting against <strong style="color:#b8d0e4;">brain cancer</strong> and <strong style="color:#b8d0e4;">cervical cancer</strong>. Compounds IPA1, IPA2, IPA8, IPA9, and IPA10 exhibited higher probabilities (Pa > 0.4) for anti-brain cancer activity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-6 md:mx-24"></div>
+
+  <!-- ═══════════ RESULTS: IPA6 SPOTLIGHT ═══════════ -->
+  <section id="results" class="py-24 relative overflow-hidden">
+    <div class="glow-circle" style="width:400px;height:400px;background:var(--teal);opacity:0.05;top:20%;right:-100px;"></div>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-14">
+        <p class="section-label mb-3"><i class="fa-solid fa-star mr-2"></i>03 — Lead Compound Discovery</p>
+        <div class="accent-line mb-5"></div>
+        <h2 class="display-heading text-white" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">IPA6: The Breakthrough <span class="text-teal-grad">Hit Compound</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-5 gap-8 mb-12">
+        <!-- IPA6 spotlight -->
+        <div class="md:col-span-3">
+          <div style="background:linear-gradient(135deg,rgba(14,159,142,0.08),rgba(79,111,255,0.08));border:1px solid rgba(14,159,142,0.3);border-radius:20px;padding:32px;">
+            <div class="flex items-center gap-3 mb-6">
+              <div style="padding:8px 20px;border-radius:100px;background:rgba(14,159,142,0.15);border:1px solid rgba(14,159,142,0.35);">
+                <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--teal-light);">IPA6</span>
+              </div>
+              <span class="badge badge-gold"><i class="fa-solid fa-trophy" style="font-size:0.65rem;"></i> Lead Compound</span>
+            </div>
+
+            <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:4px;">IUPAC NAME</p>
+            <p style="font-size:0.82rem;color:#96b0c4;line-height:1.6;margin-bottom:20px;font-style:italic;">4-(2-((3-ethoxy-4-hydroxybenzylidene)amino)-6-(1H-indol-3-yl)pyrimidin-4-yl)-5-methyl-2-phenyl-2,4-dihydro-3H-pyrazol-3-one</p>
+
+            <p style="font-family:'DM Mono',monospace;font-size:0.72rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:4px;">R GROUP</p>
+            <p style="font-size:0.92rem;color:#c8d8e8;margin-bottom:24px;">Ethylvanillin (3-ethoxy-4-hydroxybenzaldehyde)</p>
+
+            <div class="grid grid-cols-2 gap-4 mb-6">
+              <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:14px;">
+                <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:4px;">BINDING AFFINITY</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--teal-light);">−11.6 <span style="font-size:1rem;color:var(--muted);">kcal/mol</span></div>
+              </div>
+              <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:14px;">
+                <div style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:4px;">INHIBITION CONSTANT</div>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--indigo-light);">0.003 <span style="font-size:1rem;color:var(--muted);">µMol</span></div>
+              </div>
+            </div>
+
+            <div style="background:rgba(14,159,142,0.07);border:1px solid rgba(14,159,142,0.2);border-radius:10px;padding:16px;">
+              <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--teal-light);margin-bottom:8px;">KEY BINDING INTERACTIONS WITH CDK2 (PDB 6GUE)</p>
+              <div class="flex flex-wrap gap-2">
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(14,159,142,0.12);font-size:0.75rem;color:#8ee0d4;font-family:'DM Mono',monospace;">LYS129 — H-bond</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(14,159,142,0.12);font-size:0.75rem;color:#8ee0d4;font-family:'DM Mono',monospace;">LYS129 — π-Cation</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(79,111,255,0.12);font-size:0.75rem;color:#99b3ff;font-family:'DM Mono',monospace;">GLN85 — π-Sigma</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(79,111,255,0.12);font-size:0.75rem;color:#99b3ff;font-family:'DM Mono',monospace;">ILE10 — π-Sigma</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(79,111,255,0.12);font-size:0.75rem;color:#99b3ff;font-family:'DM Mono',monospace;">VAL18 — π-Sigma</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(226,169,78,0.10);font-size:0.75rem;color:#d4a060;font-family:'DM Mono',monospace;">PHE80 — π-Alkyl</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(226,169,78,0.10);font-size:0.75rem;color:#d4a060;font-family:'DM Mono',monospace;">ALA31 — π-Alkyl</span>
+                <span style="padding:4px 10px;border-radius:6px;background:rgba(226,169,78,0.10);font-size:0.75rem;color:#d4a060;font-family:'DM Mono',monospace;">LYS89 — π-Alkyl</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Relative comparison -->
+        <div class="md:col-span-2">
+          <div class="card-glass rounded-2xl p-7 h-full">
+            <p class="section-label mb-4">Binding Affinity Comparison</p>
+            <div class="space-y-4">
+              <!-- Each compound row -->
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--teal-light);font-weight:500;">IPA6 ★</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.6</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:100%;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA1</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.5</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:99%;opacity:0.75;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA2</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.5</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:99%;opacity:0.75;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA5</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.5</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:99%;opacity:0.72;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA3 / IPA8</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.4</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:97%;opacity:0.6;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA7</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.1</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:94%;opacity:0.5;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA9</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−11.0</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:92%;opacity:0.45;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">IPA4 / IPA10</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−10.9</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--indigo));width:90%;opacity:0.4;"></div>
+              </div>
+              <div style="height:1px;background:var(--border);margin:8px 0;"></div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">STD2 Roscovitine</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−9.4</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:rgba(136,153,170,0.4);width:78%;"></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1">
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">STD1 FB8</span>
+                  <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:#c8d8e8;">−9.0</span>
+                </div>
+                <div style="height:8px;border-radius:4px;background:rgba(136,153,170,0.35);width:74%;"></div>
+              </div>
+            </div>
+            <p style="font-size:0.72rem;color:var(--muted);margin-top:16px;font-family:'DM Mono',monospace;">All designed compounds outperformed FDA-approved reference standards.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drug-likeness results -->
+      <div class="card-glass rounded-2xl p-8">
+        <div class="flex items-center gap-3 mb-6">
+          <div style="width:40px;height:40px;border-radius:10px;background:rgba(226,169,78,0.10);border:1px solid rgba(226,169,78,0.25);display:flex;align-items:center;justify-content:center;">
+            <i class="fa-solid fa-pills" style="color:#e2a94e;"></i>
+          </div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#e8f0f8;">Drug-Likeness & ADMET Profile</h3>
+        </div>
+        <div class="grid md:grid-cols-4 gap-4">
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:16px;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--teal-light);">9/10</div>
+            <div class="stat-label">Pass Lipinski Rule of Five</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:16px;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--indigo-light);">&gt;90%</div>
+            <div class="stat-label">Human Intestinal Absorption</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:16px;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#e2a94e;">IPA8</div>
+            <div class="stat-label">Only compound with 2 violations</div>
+          </div>
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:16px;text-align:center;">
+            <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--teal-light);">CYP3A4</div>
+            <div class="stat-label">Common CYP substrate (all compounds)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-6 md:mx-24"></div>
+
+  <!-- ═══════════ MD PARAMETERS ═══════════ -->
+  <section id="md-params" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-14">
+        <p class="section-label mb-3"><i class="fa-solid fa-wave-square mr-2"></i>04 — Molecular Dynamics Analysis</p>
+        <div class="accent-line mb-5"></div>
+        <h2 class="display-heading text-white" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Quantitative MD Parameters: <span class="text-teal-grad">IPA6–CDK2 Complex</span></h2>
+        <p style="color:var(--muted);font-size:0.95rem;margin-top:12px;max-width:600px;">100 ns GROMACS simulation at physiological conditions (300 K, 1.0 bar, 0.15 M NaCl). Consistent binding stability confirmed across all statistical metrics.</p>
+      </div>
+
+      <!-- MD parameter cards -->
+      <div class="grid md:grid-cols-4 gap-6 mb-10">
+        <!-- RMSD -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(14,159,142,0.12);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-chart-line" style="color:var(--teal-light);font-size:0.9rem;"></i>
+            </div>
+            <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--teal-light);">RMSD</p>
+          </div>
+          <div class="stat-value text-teal-grad">0.16 – 0.46</div>
+          <div class="stat-label">nm range</div>
+          <div class="stat-sub">Root Mean Square Deviation. Minimal scattering throughout 100 ns; increasing trend up to 40 ns then plateau — confirms conformational stability of IPA6–CDK2 complex.</div>
+        </div>
+
+        <!-- RMSF -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(79,111,255,0.12);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-wave-square" style="color:var(--indigo-light);font-size:0.9rem;"></i>
+            </div>
+            <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--indigo-light);">RMSF</p>
+          </div>
+          <div class="stat-value" style="background:linear-gradient(120deg,var(--indigo-light),var(--teal-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">0.05 – 0.55</div>
+          <div class="stat-label">nm range</div>
+          <div class="stat-sub">Root Mean Square Fluctuation. Highest fluctuations at residues 90–100 (crossed 0.5 nm). Elevated RMSF in this region correlates with observed RMSD scattering patterns.</div>
+        </div>
+
+        <!-- RoG -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(226,169,78,0.10);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-circle-nodes" style="color:#e2a94e;font-size:0.9rem;"></i>
+            </div>
+            <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:#e2a94e;">RoG</p>
+          </div>
+          <div class="stat-value" style="background:linear-gradient(120deg,#e2a94e,var(--teal-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2.45 – 2.59</div>
+          <div class="stat-label">nm range</div>
+          <div class="stat-sub">Radius of Gyration. Complex exhibits folding/unfolding cycles until 45 ns, then consistent RoG values without notable scattering up to 100 ns, indicating stable compaction.</div>
+        </div>
+
+        <!-- HBs -->
+        <div class="stat-card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+            <div style="width:36px;height:36px;border-radius:8px;background:rgba(14,159,142,0.12);display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-link" style="color:var(--teal-light);font-size:0.9rem;"></i>
+            </div>
+            <p style="font-family:'DM Mono',monospace;font-size:0.7rem;letter-spacing:0.1em;color:var(--teal-light);">H-Bonds</p>
+          </div>
+          <div class="stat-value text-teal-grad">2 – 4</div>
+          <div class="stat-label">consistent H-bonds</div>
+          <div class="stat-sub">Two hydrogen bonds maintained throughout entire simulation run. Increased to 4 HBs at ~18 ns and ~75 ns. These stabilizing H-bonds are key to IPA6's superior binding performance.</div>
+        </div>
+      </div>
+
+      <!-- Simulation narrative timeline -->
+      <div class="card-glass rounded-2xl p-8">
+        <p class="section-label mb-5">Simulation Trajectory Narrative</p>
+        <div class="grid md:grid-cols-5 gap-4">
+          <div style="text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:rgba(14,159,142,0.15);border:2px solid rgba(14,159,142,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--teal-light);font-weight:500;">0 ns</div>
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;">Initial docking. Complex begins equilibration. RoG begins folding phase.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:rgba(79,111,255,0.12);border:2px solid rgba(79,111,255,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--indigo-light);font-weight:500;">25 ns</div>
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;">RMSD increasing trend. Folding/unfolding cycles in RoG active. Max 4 H-bonds at ~18 ns.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:rgba(79,111,255,0.12);border:2px solid rgba(79,111,255,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--indigo-light);font-weight:500;">50 ns</div>
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;">RMSD stabilizes near 0.4 nm plateau. Complex transitions to stable phase after 45 ns.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:rgba(14,159,142,0.12);border:2px solid rgba(14,159,142,0.25);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--teal-light);font-weight:500;">75 ns</div>
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;">Consistent RMSD, RoG plateau. H-bonds briefly increase to 4 again near this mark.</p>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:48px;height:48px;border-radius:50%;background:rgba(14,159,142,0.15);border:2px solid rgba(14,159,142,0.4);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--teal-light);font-weight:600;">100 ns</div>
+            <p style="font-size:0.78rem;color:var(--muted);line-height:1.5;">Stable complex confirmed. Ligand consistently bound in original active pocket throughout.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-6 md:mx-24"></div>
+
+  <!-- ═══════════ DFT RESULTS ═══════════ -->
+  <section class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-14">
+        <p class="section-label mb-3"><i class="fa-solid fa-atom mr-2"></i>05 — Quantum Chemistry Profiles</p>
+        <div class="accent-line mb-5"></div>
+        <h2 class="display-heading text-white" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">DFT Electronic Structure <span class="text-teal-grad">& Reactivity</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card-glass rounded-2xl p-7">
+          <p class="section-label mb-4">HOMO-LUMO Energy Gap Reactivity Order</p>
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.7;margin-bottom:16px;">Lower HOMO-LUMO gap = higher chemical reactivity &amp; lower kinetic stability. Higher gap = more stable, less reactive.</p>
+          <div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:16px;font-family:'DM Mono',monospace;font-size:0.8rem;color:#8ee0d4;line-height:2;">
+            IPA1 <span style="color:var(--muted);">&gt;</span> IPA2 <span style="color:var(--muted);">&gt;</span> IPA8 <span style="color:var(--muted);">&gt;</span> IPA7 <span style="color:var(--muted);">&gt;</span> IPA3 <span style="color:var(--muted);">&gt;</span> IPA10 <span style="color:var(--muted);">&gt;</span> <span style="color:var(--teal-light);font-weight:500;">IPA6</span> <span style="color:var(--muted);">&gt;</span> IPA5 <span style="color:var(--muted);">&gt;</span> IPA4 <span style="color:var(--muted);">&gt;</span> IPA9
+          </div>
+          <div class="flex justify-between mt-4" style="font-size:0.72rem;color:var(--muted);font-family:'DM Mono',monospace;">
+            <span>← More Reactive</span>
+            <span>Less Reactive →</span>
+          </div>
+        </div>
+
+        <div class="card-glass rounded-2xl p-7">
+          <p class="section-label mb-4">IPA6 DFT Parameters</p>
+          <div class="space-y-3">
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+              <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">HOMO Energy</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#d4e8f8;">−5.664 eV</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+              <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">LUMO Energy</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#d4e8f8;">−1.853 eV</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+              <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">HOMO-LUMO Gap</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--teal-light);">3.811 eV</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+              <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">Dipole Moment</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#d4e8f8;">4.446 Debye</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);">
+              <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">Ionization Potential</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:#d4e8f8;">5.664 eV</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:10px 0;">
+              <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">Electrophilicity (ω)</span>
+              <span style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:600;color:var(--indigo-light);">3.707 eV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-6 md:mx-24"></div>
+
+  <!-- ═══════════ RESEARCH TEAM ═══════════ -->
+  <section id="team" class="py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-14">
+        <p class="section-label mb-3"><i class="fa-solid fa-users mr-2"></i>06 — Research Team</p>
+        <div class="accent-line mb-5"></div>
+        <h2 class="display-heading text-white" style="font-size:clamp(1.8rem,3.5vw,2.8rem);">Authors & <span class="text-teal-grad">Institutional Affiliations</span></h2>
+      </div>
+
+      <!-- Corresponding author - featured -->
+      <div class="author-lead-card mb-8">
+        <div class="flex flex-col md:flex-row items-start md:items-center gap-8">
+          <div style="flex-shrink:0;text-align:center;">
+            <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--indigo));display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:#fff;box-shadow:0 8px 32px rgba(14,159,142,0.3);">SS</div>
+            <div class="badge badge-gold" style="font-size:0.65rem;">
+              <i class="fa-solid fa-star" style="font-size:0.6rem;"></i>
+              Corresponding Author
+            </div>
+          </div>
+          <div class="flex-1">
+            <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:#e8f0f8;margin-bottom:6px;">Dr. Sonali Shinde</h3>
+            <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--teal-light);letter-spacing:0.1em;margin-bottom:12px;">FIRST AUTHOR · SUPERVISOR · CONCEPTUALIZATION · METHODOLOGY</p>
+            <div class="flex flex-wrap gap-3 mb-4">
+              <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:rgba(0,0,0,0.25);border:1px solid var(--border);">
+                <i class="fa-solid fa-building-columns" style="color:var(--indigo-light);font-size:0.75rem;"></i>
+                <span style="font-size:0.78rem;color:#b0c4d8;">DYP DPU School of Pharmacy &amp; Research, Pimpri, Pune 411018</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:rgba(0,0,0,0.25);border:1px solid var(--border);">
+                <i class="fa-solid fa-building-columns" style="color:var(--indigo-light);font-size:0.75rem;"></i>
+                <span style="font-size:0.78rem;color:#b0c4d8;">Dr. D.Y. Patil Institute of Pharmaceutical Sciences &amp; Research, Pune 411018</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-envelope" style="color:var(--muted);font-size:0.85rem;"></i>
+              <a href="mailto:apssonali21@gmail.com" style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--teal-light);text-decoration:none;">apssonali21@gmail.com</a>
+            </div>
+          </div>
+          <div style="flex-shrink:0;">
+            <div style="background:rgba(14,159,142,0.08);border:1px solid rgba(14,159,142,0.2);border-radius:12px;padding:16px 20px;text-align:center;">
+              <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--muted);margin-bottom:4px;">CRediT ROLES</p>
+              <div class="space-y-1">
+                <p style="font-size:0.78rem;color:#b8d0e4;">✦ Writing – original draft</p>
+                <p style="font-size:0.78rem;color:#b8d0e4;">✦ Supervision</p>
+                <p style="font-size:0.78rem;color:#b8d0e4;">✦ Methodology</p>
+                <p style="font-size:0.78rem;color:#b8d0e4;">✦ Conceptualization</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Co-authors grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Harshada Puranik -->
+        <div class="author-card">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#4f6fff,#7b94ff);">HP</div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#e0ecf8;margin-bottom:6px;">Harshada Puranik</h4>
+          <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--indigo-light);letter-spacing:0.1em;margin-bottom:10px;">CO-AUTHOR · FORMAL ANALYSIS</p>
+          <div style="padding:8px;border-radius:8px;background:rgba(0,0,0,0.2);border:1px solid var(--border);">
+            <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">Dept. of Pharmaceutical Chemistry, PCET's School of Pharmacy, Pimpri-Chinchwad University, Pune 412106, Maharashtra</p>
+          </div>
+        </div>
+
+        <!-- Harsh Mali -->
+        <div class="author-card">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#0e9f8e,#14c4b0);">HM</div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#e0ecf8;margin-bottom:6px;">Harsh Mali</h4>
+          <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:var(--teal-light);letter-spacing:0.1em;margin-bottom:10px;">CO-AUTHOR · FORMAL ANALYSIS</p>
+          <div style="padding:8px;border-radius:8px;background:rgba(0,0,0,0.2);border:1px solid var(--border);">
+            <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">DYP DPU School of Pharmacy &amp; Research &amp; Dr. D.Y. Patil Institute of Pharmaceutical Sciences and Research, Pimpri, Pune 411018, Maharashtra</p>
+          </div>
+        </div>
+
+        <!-- Rasul Farshatov -->
+        <div class="author-card">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#7c5cbf,#9b7fdd);">RF</div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#e0ecf8;margin-bottom:6px;">Rasul Farshatov</h4>
+          <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#b19fe8;letter-spacing:0.1em;margin-bottom:10px;">CO-AUTHOR · FORMAL ANALYSIS</p>
+          <div style="padding:8px;border-radius:8px;background:rgba(0,0,0,0.2);border:1px solid var(--border);">
+            <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">Bashkir State Medical University, Ministry of Healthcare of the Russian Federation, 450008, 3 Lenin St., Ufa, Russia</p>
+          </div>
+        </div>
+
+        <!-- Dhiraj Chaudhari -->
+        <div class="author-card">
+          <div class="author-avatar" style="background:linear-gradient(135deg,#bf7c5c,#dd9b7f);">DC</div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#e0ecf8;margin-bottom:6px;">Dhiraj Chaudhari</h4>
+          <p style="font-family:'DM Mono',monospace;font-size:0.65rem;color:#e8b899;letter-spacing:0.1em;margin-bottom:10px;">CO-AUTHOR · FORMAL ANALYSIS</p>
+          <div style="padding:8px;border-radius:8px;background:rgba(0,0,0,0.2);border:1px solid var(--border);">
+            <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">Bashkir State Medical University, Ministry of Healthcare of the Russian Federation, 450008, 3 Lenin St., Ufa, Russia</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider mx-6 md:mx-24"></div>
+
+  <!-- ═══════════ PUBLICATION INFO ═══════════ -->
+  <section class="py-20">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="card-glass rounded-2xl p-8 md:p-12">
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="section-label mb-4"><i class="fa-solid fa-book-open mr-2"></i>Publication Details</p>
+            <div class="accent-line mb-6"></div>
+            <div class="space-y-4">
+              <div>
+                <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:2px;">JOURNAL</p>
+                <p style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:#e8f0f8;">In Silico Research in Biomedicine</p>
+              </div>
+              <div>
+                <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:2px;">PUBLISHER</p>
+                <p style="font-size:0.9rem;color:#b8d0e4;">Elsevier BV — ScienceDirect</p>
+              </div>
+              <div>
+                <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:2px;">VOLUME / ISSUE / YEAR</p>
+                <p style="font-size:0.9rem;color:#b8d0e4;">INSILI Volume 2, 2026 — Article 100348</p>
+              </div>
+              <div>
+                <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:2px;">RECEIVED / REVISED / ACCEPTED / ONLINE</p>
+                <p style="font-size:0.9rem;color:#b8d0e4;">29 Jan 2026 / 1 Apr 2026 / 27 Apr 2026 / 27 Apr 2026</p>
+              </div>
+              <div>
+                <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--muted);letter-spacing:0.1em;margin-bottom:2px;">LICENSE</p>
+                <p style="font-size:0.9rem;color:#b8d0e4;">CC BY-NC-ND 4.0 — Open Access</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div style="background:rgba(0,0,0,0.25);border:1px solid var(--border);border-radius:16px;padding:28px;">
+              <p style="font-family:'DM Mono',monospace;font-size:0.7rem;color:var(--teal-light);letter-spacing:0.1em;margin-bottom:12px;">DIGITAL OBJECT IDENTIFIER</p>
+              <div style="background:rgba(14,159,142,0.06);border:1px solid rgba(14,159,142,0.2);border-radius:10px;padding:14px;margin-bottom:20px;">
+                <p style="font-family:'DM Mono',monospace;font-size:0.9rem;color:#8ee0d4;word-break:break-all;">https://doi.org/10.1016/j.insi.2026.100348</p>
+              </div>
+              <a href="https://doi.org/10.1016/j.insi.2026.100348" target="_blank" class="doi-btn" style="width:100%;justify-content:center;">
+                <i class="fa-solid fa-external-link-alt"></i>
+                Access Full Paper on ScienceDirect
+              </a>
+              <p style="font-size:0.75rem;color:var(--muted);text-align:center;margin-top:12px;font-family:'DM Mono',monospace;">ISSN: 3050-7871 · Scopus-Indexed</p>
+            </div>
+            <div class="flex flex-wrap gap-3 mt-5">
+              <div class="badge badge-teal"><i class="fa-solid fa-check" style="font-size:0.6rem;"></i> Peer Reviewed</div>
+              <div class="badge badge-indigo"><i class="fa-solid fa-globe" style="font-size:0.6rem;"></i> Open Access</div>
+              <div class="badge badge-gold"><i class="fa-solid fa-database" style="font-size:0.6rem;"></i> Scopus</div>
+              <div class="badge badge-teal"><i class="fa-solid fa-flask" style="font-size:0.6rem;"></i> In Silico</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--indigo));display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-dna" style="font-size:0.8rem;color:#fff;"></i>
+            </div>
+            <span style="font-family:'DM Mono',monospace;font-size:0.78rem;color:var(--muted);">Novel Pyrimidine CDK2 Inhibitors · 2026</span>
+          </div>
+          <p style="font-size:0.8rem;color:var(--muted);line-height:1.6;max-width:480px;">Shinde, S., Puranik, H., Mali, H., Farshatov, R., &amp; Chaudhari, D. (2026). Design and evaluation of novel pyrimidine CDK2 inhibitors using integrated computational approaches. <em>In Silico Research in Biomedicine</em>, 2, 100348.</p>
+        </div>
+        <div class="text-right">
+          <a href="https://doi.org/10.1016/j.insi.2026.100348" target="_blank" style="font-family:'DM Mono',monospace;font-size:0.75rem;color:var(--teal-light);text-decoration:none;">doi.org/10.1016/j.insi.2026.100348</a>
+          <p style="font-size:0.75rem;color:var(--muted);margin-top:4px;">© 2026 The Author(s). Published by Elsevier B.V.</p>
+          <p style="font-size:0.72rem;color:var(--muted);margin-top:2px;">CC BY-NC-ND 4.0</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth entrance on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card-glass, .stat-card, .author-card, .author-lead-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease, border-color 0.3s ease';
+      observer.observe(el);
+    });
+
+    // Mobile nav toggle
+    const toggle = document.getElementById('nav-toggle');
+    if (window.innerWidth <= 768) {
+      toggle.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
